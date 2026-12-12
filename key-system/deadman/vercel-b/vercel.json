@@ -1,0 +1,1 @@
+{"crons":[{"path":"/api/cron/check","schedule":"23 3 * * *"}],"rewrites":[{"destination":"/api/status","source":"/status"},{"destination":"/api/heartbeat","source":"/heartbeat"}]}

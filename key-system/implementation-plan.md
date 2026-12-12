@@ -7,8 +7,8 @@
 Shamir秘密分散は3-of-6とする。
 
 1. デッドマンズスイッチA：Cloudflare Workers + Cron Trigger + KV
-2. デッドマンズスイッチB：Deno Deploy + Deno.cron + KV、またはAWS Lambda + EventBridge Scheduler
-3. デッドマンズスイッチC：Netlify Scheduled Functions、Vercel Cron、またはGoogle Cloud Functions + Cloud Scheduler
+2. デッドマンズスイッチB：Vercel Cron + Private Vercel Blob（Deno Deployは2027年4月終了予定のため使わない）
+3. デッドマンズスイッチC：Netlify Scheduled Functions + Netlify Blobs
 4. drandタイムロック断片：2076-12-12 00:00 JST、quicknetラウンド560,707,012
 5. 計算パズル断片
 6. 物理保存または別保管の予備断片
