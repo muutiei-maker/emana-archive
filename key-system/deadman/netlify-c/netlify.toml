@@ -1,0 +1,6 @@
+[build]
+  publish = "public"
+  command = "mkdir -p public && cp index.html public/index.html"
+
+[functions]
+  directory = "netlify/functions"
