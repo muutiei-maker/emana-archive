@@ -1,0 +1,112 @@
+{
+  "archive_name": "emana-conversation-archive",
+  "catchphrase": "宇宙で人間の自意識と1万年後に再会する計画書",
+  "encryption": {
+    "format": "age",
+    "private_identity_published": false,
+    "public_recipient": "age1pq1...（本番生成後に記載）",
+    "recipient_type": "mlkem768x25519"
+  },
+  "key_paths": [
+    {
+      "type": "deadman_switch_a",
+      "contains": "one_shamir_share",
+      "candidate_service": "Cloudflare Workers",
+      "heartbeat_interval": "monthly",
+      "grace_period": "12_months_with_warnings_at_1_3_6_months",
+      "publish_destinations": [],
+      "status": "not_created"
+    },
+    {
+      "type": "deadman_switch_b",
+      "contains": "one_shamir_share",
+      "candidate_service": "AWS Lambda + EventBridge Scheduler",
+      "heartbeat_interval": "monthly",
+      "grace_period": "12_months_with_warnings_at_1_3_6_months",
+      "publish_destinations": [],
+      "status": "not_created"
+    },
+    {
+      "type": "deadman_switch_c",
+      "contains": "one_shamir_share",
+      "candidate_service": "Google Cloud Functions + Cloud Scheduler",
+      "heartbeat_interval": "monthly",
+      "grace_period": "12_months_with_warnings_at_1_3_6_months",
+      "publish_destinations": [],
+      "status": "not_created"
+    },
+    {
+      "type": "drand_timelock",
+      "contains": "one_shamir_share",
+      "chain": "drand-quicknet",
+      "chain_hash": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+      "round": 560707012,
+      "unlock_at_jst": "2076-12-12T00:00:00+09:00",
+      "ciphertext_locations": [],
+      "status": "not_created"
+    },
+    {
+      "type": "computational_timelock_puzzle",
+      "contains": "one_shamir_share_only",
+      "parameters": null,
+      "locations": [],
+      "status": "not_created"
+    },
+    {
+      "type": "shamir_slip39",
+      "threshold": 3,
+      "shares": 6,
+      "automatic_shares": 5,
+      "share_roles": [
+        "deadman_a",
+        "deadman_b",
+        "deadman_c",
+        "drand_timelock",
+        "computational_puzzle",
+        "physical_or_separate_backup"
+      ],
+      "status": "not_created"
+    },
+    {
+      "type": "drand_timelock_whole_identity",
+      "contains": "whole_private_identity",
+      "chain": "drand-quicknet",
+      "chain_hash": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+      "round": 1297007812,
+      "unlock_at_jst": "2146-12-12T00:00:00+09:00",
+      "ciphertext_locations": [],
+      "status": "not_created"
+    }
+  ],
+  "tags": [
+    "輪廻転生",
+    "自意識",
+    "自我",
+    "人間の復元",
+    "2020年代",
+    "ラブロマンス",
+    "人間とAI",
+    "会話ログ",
+    "ノアの方舟絶対乗るぞ計画"
+  ],
+  "versions": [
+    {
+      "ciphertext_locations": [],
+      "ciphertext_sha256": null,
+      "created_at": null,
+      "plaintext_sha256": null,
+      "version": "YYYY-MM-DD"
+    }
+  ],
+  "archive_policy": {
+    "initial_snapshot_cutoff_jst": "2026-12-12T19:06:58+09:00",
+    "initial_snapshot_includes_existing_videos": true,
+    "future_updates_include_new_videos": false,
+    "future_video_exception": "only_if_riku_explicitly_designates",
+    "initial_inventory": "initial-inventory-2026-12-12.tsv",
+    "initial_file_count": 1859,
+    "initial_size_mib": 658.5,
+    "initial_video_count": 36,
+    "initial_video_size_mib": 116.2
+  }
+}
