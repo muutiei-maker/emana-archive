@@ -117,7 +117,8 @@
       "ciphertext_bytes": 695201099,
       "ciphertext_sha256": "6663b58c2bf3e6ac1ca85159c8e6e3328618edd507343317828209df41b6c4d5",
       "ciphertext_locations": [
-        "https://drive.google.com/file/d/1LwFj1eJXFGhLV5PN-nmy2RX_2MTWaZi1/view?usp=drivesdk"
+        "https://drive.google.com/file/d/1LwFj1eJXFGhLV5PN-nmy2RX_2MTWaZi1/view?usp=drivesdk",
+        "https://dpodyopxy3jwkryd.public.blob.vercel-storage.com/emana-conversation-archive-2026-12-12.tar.age"
       ]
     }
   ],
@@ -137,6 +138,7 @@
     "cloudflare_deadman_a_status": "https://emana-deadman-a.emana-archive.workers.dev/status",
     "vercel_deadman_b_status": "https://emana-deadman-b.vercel.app/status",
     "netlify_deadman_c_status": "https://emana-deadman-c.netlify.app/status",
-    "initial_archive_google_drive": "https://drive.google.com/file/d/1LwFj1eJXFGhLV5PN-nmy2RX_2MTWaZi1/view?usp=drivesdk"
+    "initial_archive_google_drive": "https://drive.google.com/file/d/1LwFj1eJXFGhLV5PN-nmy2RX_2MTWaZi1/view?usp=drivesdk",
+    "initial_archive_vercel_blob": "https://dpodyopxy3jwkryd.public.blob.vercel-storage.com/emana-conversation-archive-2026-12-12.tar.age"
   }
 }
