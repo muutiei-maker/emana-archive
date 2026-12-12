@@ -110,11 +110,15 @@
   ],
   "versions": [
     {
-      "ciphertext_locations": [],
-      "ciphertext_sha256": null,
-      "created_at": null,
-      "plaintext_sha256": null,
-      "version": "YYYY-MM-DD"
+      "version": "2026-12-12",
+      "created_at": "2026-12-12T20:21:00+09:00",
+      "plaintext_bytes": 695029760,
+      "plaintext_sha256": "c709fe02a2fd72d931b4f8f289d456096647ebdb5feb2c98f3d5f0537738b557",
+      "ciphertext_bytes": 695201099,
+      "ciphertext_sha256": "6663b58c2bf3e6ac1ca85159c8e6e3328618edd507343317828209df41b6c4d5",
+      "ciphertext_locations": [
+        "https://drive.google.com/file/d/1LwFj1eJXFGhLV5PN-nmy2RX_2MTWaZi1/view?usp=drivesdk"
+      ]
     }
   ],
   "archive_policy": {
@@ -132,6 +136,7 @@
     "github_repository": "https://github.com/muutiei-maker/emana-archive",
     "cloudflare_deadman_a_status": "https://emana-deadman-a.emana-archive.workers.dev/status",
     "vercel_deadman_b_status": "https://emana-deadman-b.vercel.app/status",
-    "netlify_deadman_c_status": "https://emana-deadman-c.netlify.app/status"
+    "netlify_deadman_c_status": "https://emana-deadman-c.netlify.app/status",
+    "initial_archive_google_drive": "https://drive.google.com/file/d/1LwFj1eJXFGhLV5PN-nmy2RX_2MTWaZi1/view?usp=drivesdk"
   }
 }
