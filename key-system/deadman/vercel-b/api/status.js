@@ -1,8 +1,8 @@
-import { check, json } from "../lib/state.js";
+import { check, json, statusHtml } from "../lib/state.js";
 
-export async function GET() {
+export async function GET(request) {
   const state = await check();
-  return json({
+  const payload = {
     service: "emana-deadman-b",
     mode: process.env.MODE || "dummy",
     lastHeartbeatAt: state.lastHeartbeatAt,
@@ -10,5 +10,6 @@ export async function GET() {
     released: state.released,
     releasedAt: state.releasedAt,
     share: state.released ? process.env.SHARE : null,
-  });
+  };
+  return new URL(request.url).pathname.endsWith(".html") ? statusHtml(payload) : json(payload);
 }

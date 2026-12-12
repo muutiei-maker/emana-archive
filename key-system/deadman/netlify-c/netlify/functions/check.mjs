@@ -1,7 +1,8 @@
-import { check } from "../lib/state.mjs";
+import { check, maybeSaveWayback } from "../lib/state.mjs";
 
 export default async () => {
-  await check();
+  const state = await check();
+  await maybeSaveWayback(state);
 };
 
 export const config = { schedule: "29 3 * * *" };

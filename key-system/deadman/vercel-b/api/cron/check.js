@@ -1,4 +1,4 @@
-import { check, json } from "../../lib/state.js";
+import { check, json, maybeSaveWayback } from "../../lib/state.js";
 
 export async function GET(request) {
   const secret = process.env.CRON_SECRET;
@@ -6,5 +6,6 @@ export async function GET(request) {
     return json({ error: "unauthorized" }, 401);
   }
   const state = await check();
+  await maybeSaveWayback(state);
   return json({ ok: true, elapsedDays: state.elapsedDays, released: state.released });
 }

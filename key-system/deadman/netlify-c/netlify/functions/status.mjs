@@ -1,8 +1,8 @@
-import { check, env, json } from "../lib/state.mjs";
+import { check, env, json, statusHtml } from "../lib/state.mjs";
 
-export default async () => {
+export default async (request) => {
   const state = await check();
-  return json({
+  const payload = {
     service: "emana-deadman-c",
     mode: env("MODE") || "dummy",
     lastHeartbeatAt: state.lastHeartbeatAt,
@@ -10,7 +10,8 @@ export default async () => {
     released: state.released,
     releasedAt: state.releasedAt,
     share: state.released ? env("SHARE") : null,
-  });
+  };
+  return new URL(request.url).pathname.endsWith(".html") ? statusHtml(payload) : json(payload);
 };
 
-export const config = { path: "/status" };
+export const config = { path: ["/status", "/status.html"] };

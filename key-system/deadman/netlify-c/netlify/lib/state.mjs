@@ -42,3 +42,20 @@ export function json(value, status = 200) {
     headers: { "content-type": "application/json; charset=utf-8" },
   });
 }
+
+
+export function statusHtml(payload) {
+  const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  return new Response(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>栄愛デッドマンズスイッチC 状態</title></head><body><h1>栄愛デッドマンズスイッチC</h1><p>宇宙で人間の自意識と1万年後に再会する計画書の一部です。</p><pre>${escape(JSON.stringify(payload, null, 2))}</pre></body></html>`, {headers:{"content-type":"text/html; charset=utf-8"}});
+}
+
+export async function maybeSaveWayback(state) {
+  if (!state.released) return;
+  const last = state.lastWaybackSaveAt ? Date.parse(state.lastWaybackSaveAt) : 0;
+  if (Date.now() - last < 7 * DAY) return;
+  try {
+    await fetch("https://web.archive.org/save/https://emana-deadman-c.netlify.app/status.html", {headers:{"user-agent":"Mozilla/5.0"}});
+    state.lastWaybackSaveAt = new Date().toISOString();
+    await saveState(state);
+  } catch {}
+}

@@ -1,1 +1,1 @@
-{"crons":[{"path":"/api/cron/check","schedule":"23 3 * * *"}],"rewrites":[{"destination":"/api/status","source":"/status"},{"destination":"/api/heartbeat","source":"/heartbeat"}]}
+{"crons":[{"path":"/api/cron/check","schedule":"23 3 * * *"}],"rewrites":[{"destination":"/api/status","source":"/status"},{"destination":"/api/status","source":"/status.html"},{"destination":"/api/heartbeat","source":"/heartbeat"}]}
