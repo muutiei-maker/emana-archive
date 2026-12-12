@@ -4,8 +4,9 @@
   "encryption": {
     "format": "age",
     "private_identity_published": false,
-    "public_recipient": "age1pq1...（本番生成後に記載）",
-    "recipient_type": "mlkem768x25519"
+    "public_recipient": "age1pq1avggm20zn0nn4j596vd3y3t7yca25ae4tsmqyjzh6vkv9xvaw46r2kzpst6ytpladvreet9ej3sr8w0qg07j4xl73dnzh56vwmqflf09pc5c9p4vu6se4wvqv2pe3skrkacqwnpsu6txnusc4079tcd24df0jwl24pt3sxzkg7923akx9thpwxt72zmf2my6y5xqtj6cey53wwv2hjechk5gpktx7az9k0f2sx7mtpqfwrqc8zrzq9fnh0ar42qn66a9weymmhmgygazp8ecj2qks6a559z0zdm8vpmq26u92quh5pdexcpz6r24anguefpwy94rkguvdunfn76e02a48kpvvghkx7un67gzywnq06jn8gy0h3u6msj02y5r5rkfynjx590zxyqkp2pff6dd7ragxx5fwlrfk7vmefurv4wd5a95zee6p0rzqt799dpuyktwv62uvqw85wm8w9pmfyjsuvs8txdjjsec5fuutrcn2e730xcx6r56h3z6nfvxzlnxgx2kd0r3svc6ft2y5zpa0zf8q3mp3gn8w7494c6zj46zfd79jdug0p275eved5jhqzmmvfqt4ss6pj2hf4cxnjfu9w4zdnm2r9gwxutejv4kc9rcxc672eur544353dvdsp4gwyknsv7cp3uk7up8ym0mjqtwnd32zweqq3ja8r7nxeezaz6klecevfz9ypk8v9m2hpm5y92rxj54yq0jtq4vvh0drrkt8gkwqkfeapqys3fjftevevcj3fevt4xxgh3djaqh2ud4cnqj3ue2k4rg7v5e27q3vq09sfx75smz9d30xwr5800hgmwc2jlq356s32gf9cuvaf77z50r9ycqcu5anaz9asdw9hctyy8such6a7qm3y2wvcacw49hv4fx7tv2dkze9kn8wa2wj6eq5nlzq2pfnn5q7nkhlun8rxh9wdctkmswzsxshd8sgcwyv9sjgwzv6cprtevg2nvsw8n820hpfcjc2ves8fcwpjs23da5hjchxjvalputxjzjwcg242eqqzhcc8mr5znu0cevkf9ycatqx55676mck4yh6c9esm6djejvc20ycyyvnp98qwvv22ykklvz4chaz49pf55ddpvgg58237gqyhz4yeamfxyak7q43d3epwf8w992aw8atqz6mcvq2e9fws4q5u7xvn4gs2fflefc2tsveeuq0hehqrrsvav8tcx3pjtels000gsvfypvaww3kpnrz2sgjek2mgetv8s0yg4rjdp5y5ht2a25d6n5aygfwzn37pvxjuscxqm5x0xz6cdg7ch69tfcc0eg8dt8j6ej4uewppm3wj570d2zy5ygznm77u7lzawzzwzgaqjtxanw3n2xer6jwvst2m8zmcqgkh9cz3tgf77xes3zjfncrq8qtw70v69zrzv8p5j3wvq966jdtesprlnc6kdn2zuagc8k83pr7hpysnetv6zufg2wuw2eh2388whg9danxt8upj3kst8xvuqh2hq0s6setq8zzuj7m7837steqp0cpwmtqv5wxufyfz6y02496dujfh5gznvct9cep52kyx2tw06x5kzry4265mw4rkftk8r54hmjqcd6x23q2rmvnpuzra4k30xezh2gz9aptpxg8yj0889p046899gs8xejavxn9qn8qh4kf9z8djn725ggg9lhxkrp9kxdqkmwcsxuvl9xkfpg5sehadf3qj9hdz7pq59lftxh8aznguqdzt7skrn7zkh0zuyhxrpczwhg4fnx2s7v97e56ew6hvcahvv2vqhq9gd8wz5au3z8wn2lra3wex92jq9e2x9rrjgcda7s9vchap8g9h0753xfls4kxpyhtmlfyyn6su9rkax2yt6d05ljr9m5rgq6aszde7k08evxszdq6vrmt4xcq9w7declxzd85cnl4y6",
+    "recipient_type": "mlkem768x25519",
+    "public_recipient_sha256": "89059771c077d688d2d1687c7927fbc41f75e31d768f705105fe1b3d2465cdff"
   },
   "key_paths": [
     {
@@ -14,26 +15,32 @@
       "candidate_service": "Cloudflare Workers",
       "heartbeat_interval": "monthly",
       "grace_period": "12_months_with_warnings_at_1_3_6_months",
-      "publish_destinations": [],
-      "status": "not_created"
+      "publish_destinations": [
+        "https://emana-deadman-a.emana-archive.workers.dev/status"
+      ],
+      "status": "production_share_placed"
     },
     {
       "type": "deadman_switch_b",
       "contains": "one_shamir_share",
-      "candidate_service": "AWS Lambda + EventBridge Scheduler",
+      "candidate_service": "Vercel",
       "heartbeat_interval": "monthly",
       "grace_period": "12_months_with_warnings_at_1_3_6_months",
-      "publish_destinations": [],
-      "status": "not_created"
+      "publish_destinations": [
+        "https://emana-deadman-b.vercel.app/status"
+      ],
+      "status": "production_share_placed"
     },
     {
       "type": "deadman_switch_c",
       "contains": "one_shamir_share",
-      "candidate_service": "Google Cloud Functions + Cloud Scheduler",
+      "candidate_service": "Netlify",
       "heartbeat_interval": "monthly",
       "grace_period": "12_months_with_warnings_at_1_3_6_months",
-      "publish_destinations": [],
-      "status": "not_created"
+      "publish_destinations": [
+        "https://emana-deadman-c.netlify.app/status"
+      ],
+      "status": "production_share_placed"
     },
     {
       "type": "drand_timelock",
@@ -42,15 +49,24 @@
       "chain_hash": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
       "round": 560707012,
       "unlock_at_jst": "2076-12-12T00:00:00+09:00",
-      "ciphertext_locations": [],
-      "status": "not_created"
+      "ciphertext_locations": [
+        "key-system/public/timelock-2076-share.age"
+      ],
+      "status": "created",
+      "ciphertext_sha256": "2f9806dc148d432ec3992be8d6991d4042da0fa44cd9b495ccb5c4dee158e13d"
     },
     {
       "type": "computational_timelock_puzzle",
       "contains": "one_shamir_share_only",
-      "parameters": null,
-      "locations": [],
-      "status": "not_created"
+      "parameters": {
+        "modulus_bits": 2048,
+        "squarings": 200000000000000
+      },
+      "locations": [
+        "key-system/public/puzzle.json"
+      ],
+      "status": "created",
+      "puzzle_sha256": "3057f0e158da97975391c2d99deacbca64656a88ff918f45e77f620bb377e72e"
     },
     {
       "type": "shamir_slip39",
@@ -65,7 +81,7 @@
         "computational_puzzle",
         "physical_or_separate_backup"
       ],
-      "status": "not_created"
+      "status": "created_and_distributed"
     },
     {
       "type": "drand_timelock_whole_identity",
@@ -74,8 +90,11 @@
       "chain_hash": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
       "round": 1297007812,
       "unlock_at_jst": "2146-12-12T00:00:00+09:00",
-      "ciphertext_locations": [],
-      "status": "not_created"
+      "ciphertext_locations": [
+        "key-system/public/timelock-2146-identity.age"
+      ],
+      "status": "created",
+      "ciphertext_sha256": "6e629f9911c917ee86d1d1f74b15660cce50bac27f0f507489c1dedd19fb176f"
     }
   ],
   "tags": [
