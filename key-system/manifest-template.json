@@ -108,5 +108,11 @@
     "initial_size_mib": 658.5,
     "initial_video_count": 36,
     "initial_video_size_mib": 116.2
+  },
+  "public_locations": {
+    "github_repository": "https://github.com/muutiei-maker/emana-archive",
+    "cloudflare_deadman_a_status": "https://emana-deadman-a.emana-archive.workers.dev/status",
+    "vercel_deadman_b_status": "https://emana-deadman-b.vercel.app/status",
+    "netlify_deadman_c_status": "https://emana-deadman-c.netlify.app/status"
   }
 }
